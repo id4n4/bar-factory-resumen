@@ -1,0 +1,408 @@
+---
+import "../styles/global.css"
+---
+
+<html lang='es'>
+  <head>
+    <meta charset='utf-8' />
+    <link
+      rel='icon'
+      type='image/svg+xml'
+      href='/favicon.svg'
+    />
+    <link
+      rel='icon'
+      href='/favicon.ico'
+    />
+    <meta
+      name='viewport'
+      content='width=device-width'
+    />
+    <meta
+      name='generator'
+      content={Astro.generator}
+    />
+    <meta
+      name='description'
+      content='Registra y consulta los valores diarios de caja.'
+    />
+    <title>Control diario de caja</title>
+  </head>
+  <body class='min-h-screen bg-stone-100 text-slate-950 antialiased'>
+    <main class='mx-auto w-full max-w-5xl px-4 py-10 sm:px-6 lg:py-14'>
+      <header class='mb-8 sm:mb-10'>
+        <p class='mb-3 text-xs font-semibold tracking-[0.2em] text-emerald-700 uppercase'>
+          Control diario
+        </p>
+        <h1 class='text-3xl font-semibold tracking-tight sm:text-4xl'>
+          Caja del día
+        </h1>
+        <p class='mt-2 text-sm text-slate-600 sm:text-base'>
+          Registra los movimientos de la mañana y la tarde.
+        </p>
+      </header>
+
+      <form
+        id='cash-form'
+        class='space-y-6'
+      >
+        <div class='grid gap-6 lg:grid-cols-2'>
+          <section
+            aria-labelledby='morning-heading'
+            class='rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7'
+          >
+            <div class='mb-6 flex items-center gap-3'>
+              <span
+                aria-hidden='true'
+                class='grid size-10 place-items-center rounded-xl bg-amber-100 text-lg'
+              >
+                ☀
+              </span>
+              <div>
+                <h2
+                  id='morning-heading'
+                  class='text-lg font-semibold'
+                >
+                  Mañana
+                </h2>
+                <p class='text-sm text-slate-500'>Valores de apertura</p>
+              </div>
+            </div>
+
+            <div class='grid gap-5 sm:grid-cols-2'>
+              <label class='block'>
+                <span class='mb-2 block text-sm font-medium text-slate-700'>
+                  Caja
+                </span>
+                <span class='relative block'>
+                  <input
+                    id='morning-cash'
+                    name='morningCash'
+                    type='number'
+                    step='0.01'
+                    inputmode='decimal'
+                    value='0'
+                    class='w-full rounded-xl border border-slate-300 bg-white px-4 py-3 pr-12 text-base tabular-nums outline-none transition focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10'
+                  />
+                  <span
+                    aria-hidden='true'
+                    class='pointer-events-none absolute inset-y-0 right-4 flex items-center text-sm text-slate-500'
+                  >
+                    €
+                  </span>
+                </span>
+              </label>
+
+              <label class='block'>
+                <span class='mb-2 block text-sm font-medium text-slate-700'>
+                  Total
+                </span>
+                <span class='relative block'>
+                  <input
+                    id='morning-total'
+                    name='morningTotal'
+                    type='number'
+                    step='0.01'
+                    inputmode='decimal'
+                    value='0'
+                    class='w-full rounded-xl border border-slate-300 bg-white px-4 py-3 pr-12 text-base tabular-nums outline-none transition focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10'
+                  />
+                  <span
+                    aria-hidden='true'
+                    class='pointer-events-none absolute inset-y-0 right-4 flex items-center text-sm text-slate-500'
+                  >
+                    €
+                  </span>
+                </span>
+              </label>
+            </div>
+          </section>
+
+          <section
+            aria-labelledby='afternoon-heading'
+            class='rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7'
+          >
+            <div class='mb-6 flex items-center gap-3'>
+              <span
+                aria-hidden='true'
+                class='grid size-10 place-items-center rounded-xl bg-orange-100 text-lg'
+              >
+                ☼
+              </span>
+              <div>
+                <h2
+                  id='afternoon-heading'
+                  class='text-lg font-semibold'
+                >
+                  Tarde
+                </h2>
+                <p class='text-sm text-slate-500'>Valores de cierre</p>
+              </div>
+            </div>
+
+            <div class='grid gap-5 sm:grid-cols-2'>
+              <label class='block'>
+                <span class='mb-2 block text-sm font-medium text-slate-700'>
+                  Caja
+                </span>
+                <span class='relative block'>
+                  <input
+                    id='afternoon-cash'
+                    name='afternoonCash'
+                    type='number'
+                    step='0.01'
+                    inputmode='decimal'
+                    value='0'
+                    class='w-full rounded-xl border border-slate-300 bg-white px-4 py-3 pr-12 text-base tabular-nums outline-none transition focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10'
+                  />
+                  <span
+                    aria-hidden='true'
+                    class='pointer-events-none absolute inset-y-0 right-4 flex items-center text-sm text-slate-500'
+                  >
+                    €
+                  </span>
+                </span>
+              </label>
+
+              <label class='block'>
+                <span class='mb-2 block text-sm font-medium text-slate-700'>
+                  Retirado
+                </span>
+                <span class='relative block'>
+                  <input
+                    id='afternoon-withdrawn'
+                    name='afternoonWithdrawn'
+                    type='number'
+                    step='0.01'
+                    inputmode='decimal'
+                    value='0'
+                    class='w-full rounded-xl border border-slate-300 bg-white px-4 py-3 pr-12 text-base tabular-nums outline-none transition focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10'
+                  />
+                  <span
+                    aria-hidden='true'
+                    class='pointer-events-none absolute inset-y-0 right-4 flex items-center text-sm text-slate-500'
+                  >
+                    €
+                  </span>
+                </span>
+              </label>
+
+              <label class='block'>
+                <span class='mb-2 block text-sm font-medium text-slate-700'>
+                  Gastos
+                </span>
+                <span class='relative block'>
+                  <input
+                    id='afternoon-expenses'
+                    name='afternoonExpenses'
+                    type='number'
+                    step='0.01'
+                    inputmode='decimal'
+                    value='0'
+                    class='w-full rounded-xl border border-slate-300 bg-white px-4 py-3 pr-12 text-base tabular-nums outline-none transition focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10'
+                  />
+                  <span
+                    aria-hidden='true'
+                    class='pointer-events-none absolute inset-y-0 right-4 flex items-center text-sm text-slate-500'
+                  >
+                    €
+                  </span>
+                </span>
+              </label>
+
+              <label class='block'>
+                <span class='mb-2 block text-sm font-medium text-slate-700'>
+                  Tarjeta
+                </span>
+                <span class='relative block'>
+                  <input
+                    id='afternoon-card'
+                    name='afternoonCard'
+                    type='number'
+                    step='0.01'
+                    inputmode='decimal'
+                    value='0'
+                    class='w-full rounded-xl border border-slate-300 bg-white px-4 py-3 pr-12 text-base tabular-nums outline-none transition focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10'
+                  />
+                  <span
+                    aria-hidden='true'
+                    class='pointer-events-none absolute inset-y-0 right-4 flex items-center text-sm text-slate-500'
+                  >
+                    €
+                  </span>
+                </span>
+              </label>
+            </div>
+          </section>
+        </div>
+
+        <section
+          aria-labelledby='summary-heading'
+          class='overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm'
+        >
+          <div class='border-b border-slate-200 px-5 py-5 sm:px-7'>
+            <h2
+              id='summary-heading'
+              class='text-lg font-semibold'
+            >
+              Resumen del día
+            </h2>
+            <p class='mt-1 text-sm text-slate-500'>
+              El total de tarde se calcula descontando la caja de la mañana.
+            </p>
+          </div>
+
+          <dl class='grid gap-x-8 gap-y-5 px-5 py-6 sm:grid-cols-2 sm:px-7'>
+            <div class='flex items-center justify-between gap-4'>
+              <dt class='text-sm text-slate-600'>Caja (tarde)</dt>
+              <dd
+                id='summary-afternoon-cash'
+                class='font-medium tabular-nums'
+              >
+                0,00 €
+              </dd>
+            </div>
+            <div class='flex items-center justify-between gap-4'>
+              <dt class='text-sm text-slate-600'>Retirado</dt>
+              <dd
+                id='summary-afternoon-withdrawn'
+                class='font-medium tabular-nums'
+              >
+                0,00 €
+              </dd>
+            </div>
+            <div class='flex items-center justify-between gap-4'>
+              <dt class='text-sm text-slate-600'>Gastos</dt>
+              <dd
+                id='summary-afternoon-expenses'
+                class='font-medium tabular-nums'
+              >
+                0,00 €
+              </dd>
+            </div>
+            <div class='flex items-center justify-between gap-4'>
+              <dt class='text-sm text-slate-600'>Tarjeta</dt>
+              <dd
+                id='summary-afternoon-card'
+                class='font-medium tabular-nums'
+              >
+                0,00 €
+              </dd>
+            </div>
+            <div class='flex items-center justify-between gap-4 border-t border-slate-200 pt-5 sm:col-span-2'>
+              <dt class='font-medium text-slate-700'>Total tarde</dt>
+              <dd
+                id='summary-afternoon-total'
+                class='text-lg font-semibold tabular-nums'
+              >
+                0,00 €
+              </dd>
+            </div>
+          </dl>
+
+          <div
+            class='flex items-center justify-between gap-4 bg-emerald-700 px-5 py-5 text-white sm:px-7 sm:py-6'
+            aria-live='polite'
+            aria-atomic='true'
+          >
+            <div>
+              <p class='font-semibold'>Total del día</p>
+              <p class='mt-1 text-sm text-emerald-100'>Mañana + tarde</p>
+            </div>
+            <output
+              id='summary-day-total'
+              class='text-2xl font-semibold tabular-nums sm:text-3xl'
+            >
+              0,00 €
+            </output>
+          </div>
+        </section>
+      </form>
+    </main>
+
+    <script>
+      const getInput = (id: string): HTMLInputElement => {
+        const element = document.getElementById(id)
+        if (!(element instanceof HTMLInputElement)) {
+          throw new Error(`No se encontró el campo "${id}".`)
+        }
+        return element
+      }
+
+      const getSummary = (id: string): HTMLElement => {
+        const element = document.getElementById(id)
+        if (!element) {
+          throw new Error(`No se encontró el resumen "${id}".`)
+        }
+        return element
+      }
+
+      const form = document.getElementById("cash-form")
+      if (!(form instanceof HTMLFormElement)) {
+        throw new Error("No se encontró el formulario de caja.")
+      }
+
+      const morningCash = getInput("morning-cash")
+      const morningTotal = getInput("morning-total")
+      const afternoonCash = getInput("afternoon-cash")
+      const afternoonWithdrawn = getInput("afternoon-withdrawn")
+      const afternoonExpenses = getInput("afternoon-expenses")
+      const afternoonCard = getInput("afternoon-card")
+
+      const summary = {
+        afternoonCash: getSummary("summary-afternoon-cash"),
+        afternoonWithdrawn: getSummary("summary-afternoon-withdrawn"),
+        afternoonExpenses: getSummary("summary-afternoon-expenses"),
+        afternoonCard: getSummary("summary-afternoon-card"),
+        afternoonTotal: getSummary("summary-afternoon-total"),
+        dayTotal: getSummary("summary-day-total"),
+      }
+
+      const currency = new Intl.NumberFormat("es-ES", {
+        style: "currency",
+        currency: "EUR",
+      })
+
+      const valueOf = (input: HTMLInputElement): number =>
+        Number.isFinite(input.valueAsNumber) ? input.valueAsNumber : 0
+
+      const updateSummary = () => {
+        const cashInMorning = valueOf(morningCash)
+        const totalInMorning = valueOf(morningTotal)
+        const cashInAfternoon = valueOf(afternoonCash)
+        const withdrawn = valueOf(afternoonWithdrawn)
+        const expenses = valueOf(afternoonExpenses)
+        const card = valueOf(afternoonCard)
+        const totalInAfternoon =
+          cashInAfternoon + withdrawn + expenses + card - cashInMorning
+
+        summary.afternoonCash.textContent = currency.format(cashInAfternoon)
+        summary.afternoonWithdrawn.textContent = currency.format(withdrawn)
+        summary.afternoonExpenses.textContent = currency.format(expenses)
+        summary.afternoonCard.textContent = currency.format(card)
+        summary.afternoonTotal.textContent = currency.format(totalInAfternoon)
+        summary.dayTotal.textContent = currency.format(
+          totalInMorning + totalInAfternoon,
+        )
+      }
+
+      const numericInputs =
+        form.querySelectorAll<HTMLInputElement>('input[type="number"]')
+
+      numericInputs.forEach((input) => {
+        input.addEventListener("focus", () => {
+          if (input.valueAsNumber === 0) input.value = ""
+        })
+
+        input.addEventListener("blur", () => {
+          if (input.value === "") input.value = "0"
+          updateSummary()
+        })
+      })
+
+      form.addEventListener("submit", (event) => event.preventDefault())
+      form.addEventListener("input", updateSummary)
+      updateSummary()
+    </script>
+  </body>
+</html>
